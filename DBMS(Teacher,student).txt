@@ -1,0 +1,46 @@
+ create table teacher(tno int primary key,
+    -> t_name varchar(21),
+    -> subject varchar(21));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> create table student(sno int primary key,
+    -> sname varchar(21),
+    -> marks int,
+    -> tno int references teacher(tno));
+Query OK, 0 rows affected (0.06 sec)
+       ;
+ERROR:
+No query specified
+
+mysql> insert into teacher values(101,'pawar madam','DBMS');
+Query OK, 1 row affected (0.03 sec)
+
+mysql> insert into teacher values(102,'Pranav Sir','java');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into teacher values(103,'kasturi madam','IKS');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(1,'chaitu',33.14,101);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(2,'siddhi',24.33,102);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(3,'sansu',60.50,103);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from student,teacher;
++-----+--------+-------+------+-----+---------------+---------+
+| sno | sname  | marks | tno  | tno | t_name        | subject |
++-----+--------+-------+------+-----+---------------+---------+
+|   3 | sansu  |    61 |  103 | 101 | pawar madam   | DBMS    |
+|   2 | siddhi |    24 |  102 | 101 | pawar madam   | DBMS    |
+|   1 | chaitu |    33 |  101 | 101 | pawar madam   | DBMS    |
+|   3 | sansu  |    61 |  103 | 102 | Pranav Sir    | java    |
+|   2 | siddhi |    24 |  102 | 102 | Pranav Sir    | java    |
+|   1 | chaitu |    33 |  101 | 102 | Pranav Sir    | java    |
+|   3 | sansu  |    61 |  103 | 103 | kasturi madam | IKS     |
+|   2 | siddhi |    24 |  102 | 103 | kasturi madam | IKS     |
+|   1 | chaitu |    33 |  101 | 103 | kasturi madam | IKS     |
++-----+--------+-------+------+-----+---------------+---------+

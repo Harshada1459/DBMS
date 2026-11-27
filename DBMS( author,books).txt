@@ -1,0 +1,43 @@
+create table author(a_no int primary key,
+    -> name varchar(21),
+    -> no_of_books int);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table books(b_no int primary key,
+    -> b_name varchar(21),
+    -> price int,
+    -> a_no int references author(a_no));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> insert into author values(101,'harshada',100);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into author values(102,'william shakespear',50);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into author values(104,'shivaji savant',150);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into books values(1,'chhava',250,104);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into books values(2,'sherlock holmes',300,101);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into books values(3,'hamlet',250,102);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select* from author,books;
++------+--------------------+-------------+------+-----------------+-------+------+
+| a_no | name               | no_of_books | b_no | b_name          | price | a_no |
++------+--------------------+-------------+------+-----------------+-------+------+
+|  104 | shivaji savant     |         150 |    1 | chhava          |   250 |  104 |
+|  102 | william shakespear |          50 |    1 | chhava          |   250 |  104 |
+|  101 | harshada           |         100 |    1 | chhava          |   250 |  104 |
+|  104 | shivaji savant     |         150 |    2 | sherlock holmes |   300 |  101 |
+|  102 | william shakespear |          50 |    2 | sherlock holmes |   300 |  101 |
+|  101 | harshada           |         100 |    2 | sherlock holmes |   300 |  101 |
+|  104 | shivaji savant     |         150 |    3 | hamlet          |   250 |  102 |
+|  102 | william shakespear |          50 |    3 | hamlet          |   250 |  102 |
+|  101 | harshada           |         100 |    3 | hamlet          |   250 |  102 |
++------+--------------------+-------------+------+-----------------+-------+------+

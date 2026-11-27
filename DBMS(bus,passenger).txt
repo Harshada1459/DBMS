@@ -1,0 +1,43 @@
+create table bus(bno int primary key,
+    -> seats int,
+    -> destination varchar(21));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table passenger(p_no int primary key,
+    -> pname varchar(21),
+    -> seat_no int,
+    -> bno int references bus(bno));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> insert into bus values(101,40,'loni');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into bus values(102,50,'pune');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into bus values(103,28,'kolhapur');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into passenger values(1,'ruhi',1,101);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into passenger values(2,'mahi',28,102);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into passenger values(3,'shree',25,103);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from bus,passenger;
++-----+-------+-------------+------+-------+---------+------+
+| bno | seats | destination | p_no | pname | seat_no | bno  |
++-----+-------+-------------+------+-------+---------+------+
+| 103 |    28 | kolhapur    |    1 | ruhi  |       1 |  101 |
+| 102 |    50 | pune        |    1 | ruhi  |       1 |  101 |
+| 101 |    40 | loni        |    1 | ruhi  |       1 |  101 |
+| 103 |    28 | kolhapur    |    2 | mahi  |      28 |  102 |
+| 102 |    50 | pune        |    2 | mahi  |      28 |  102 |
+| 101 |    40 | loni        |    2 | mahi  |      28 |  102 |
+| 103 |    28 | kolhapur    |    3 | shree |      25 |  103 |
+| 102 |    50 | pune        |    3 | shree |      25 |  103 |
+| 101 |    40 | loni        |    3 | shree |      25 |  103 |
++-----+-------+-------------+------+-------+---------+------+

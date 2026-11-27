@@ -1,0 +1,102 @@
+
+> create table dept(dno int primary key,
+    -> dname varchar(21),
+    -> loc varchar(21));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table emp(eno int primary key,
+    -> ename char(21),
+    -> desig char(10),
+    -> sal float,
+    -> DOJ date,
+    -> dno int references dept(dno));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> insert into dept values(101,'purchaes','loni');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into dept values(102,'Quality','baramati');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into dept values(103,'HR','pune');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into dept values(104,'IT','nashik');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into dept values(105,'Account','sangnmer');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(1,'Mr.pawar','CEO',55000,'2024-05-12',102);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(2,'ruhi','Manager',40000,'2024-07-12',101);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(3,'kunal','BOD',4500,'2026-07-12',102);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(4,'manu','emp',5000,'2026-05-15',104);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(5,'rudra','staff',850,'2025-05-5',105);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from dept;
++-----+----------+----------+
+| dno | dname    | loc      |
++-----+----------+----------+
+| 101 | purchaes | loni     |
+| 102 | Quality  | baramati |
+| 103 | HR       | pune     |
+| 104 | IT       | nashik   |
+| 105 | Account  | sangnmer |
++-----+----------+----------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp;
++-----+----------+---------+-------+------------+------+
+| eno | ename    | desig   | sal   | DOJ        | dno  |
++-----+----------+---------+-------+------------+------+
+|   1 | Mr.pawar | CEO     | 55000 | 2024-05-12 |  102 |
+|   2 | ruhi     | Manager | 40000 | 2024-07-12 |  101 |
+|   3 | kunal    | BOD     |  4500 | 2026-07-12 |  102 |
+|   4 | manu     | emp     |  5000 | 2026-05-15 |  104 |
+|   5 | rudra    | staff   |   850 | 2025-05-05 |  105 |
++-----+----------+---------+-------+------------+------+
+5 rows in set (0.00 sec)
+
+mysql> select * from emp,dept where dept.dno=emp.dno and dname='Quality';
++-----+----------+-------+-------+------------+------+-----+---------+----------+
+| eno | ename    | desig | sal   | DOJ        | dno  | dno | dname   | loc      |
++-----+----------+-------+-------+------------+------+-----+---------+----------+
+|   1 | Mr.pawar | CEO   | 55000 | 2024-05-12 |  102 | 102 | Quality | baramati |
+|   3 | kunal    | BOD   |  4500 | 2026-07-12 |  102 | 102 | Quality | baramati |
++-----+----------+-------+-------+------------+------+-----+---------+----------+
+2 rows in set (0.00 sec)
+
+
+mysql> select * from emp,dept where dept.dno=emp.dno and desig='Manager' and dname='purchaes';
++-----+-------+---------+-------+------------+------+-----+----------+------+
+| eno | ename | desig   | sal   | DOJ        | dno  | dno | dname    | loc  |
++-----+-------+---------+-------+------------+------+-----+----------+------+
+|   2 | ruhi  | Manager | 40000 | 2024-07-12 |  101 | 101 | purchaes | loni |
++-----+-------+---------+-------+------------+------+-----+----------+------+
+1 row in set (0.00 sec)
+
+mysql> select * from emp,dept where dept.dno=emp.dno and loc='baramati' and ename='Mr.pawar';
++-----+----------+-------+-------+------------+------+-----+---------+----------+
+| eno | ename    | desig | sal   | DOJ        | dno  | dno | dname   | loc      |
++-----+----------+-------+-------+------------+------+-----+---------+----------+
+|   1 | Mr.pawar | CEO   | 55000 | 2024-05-12 |  102 | 102 | Quality | baramati |
++-----+----------+-------+-------+------------+------+-----+---------+----------+
+1 row in set (0.00 sec)
+
+mysql> select * from emp,dept where dept.dno=emp.dno and sal>50000 and dname='Quality';
++-----+----------+-------+-------+------------+------+-----+---------+----------+
+| eno | ename    | desig | sal   | DOJ        | dno  | dno | dname   | loc      |
++-----+----------+-------+-------+------------+------+-----+---------+----------+
+|   1 | Mr.pawar | CEO   | 55000 | 2024-05-12 |  102 | 102 | Quality | baramati |
++-----+----------+-------+-------+------------+------+-----+---------+----------+
+1 row in set (0.00 sec)
+

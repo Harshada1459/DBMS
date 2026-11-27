@@ -1,0 +1,132 @@
+ create table hospital(hno int primary key,
+    -> hname varchar(21),
+    -> city varchar(20),
+    -> est_year int);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table doctor(dno int primary key,
+    -> dname varchar(21),
+    -> addr varchar(21),
+    -> speciality varchar(20),
+    -> hno int references hospital(hno));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> insert into hospital values(101,'birla','Chinchwad',2024);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into hospital values(102,'sanjivani','pimpri',2001);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into hospital values(103,'ruby','chakan',1999);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into hospital values(104,'gade','shrirampur',1990);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into hospital values(105,'alpha','kopargaon',2010);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into hospital values(106,'PMT','loni',2001);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into hospital values(107,'super','shirdi',2002);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into doctor values(1,'Dr.patil','pmple gaurv','allergy',103);
+Query OK, 1 row affected (0.01 sec)
+       
+mysql> insert into doctor values(2,'Dr.rahinj','pune','astma',102);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into doctor values(3,'Dr.chvan','kothrud','dentist',101);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into doctor values(4,'Dr.shinde','PCMC','medicine',105);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into doctor values(5,'Dr.chaitali','PCMC','neuro surgen',104);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into doctor values(6,'Dr.sanskruti','shivajinagar','skin',106);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into doctor values(7,'Dr.varma','nashik','cardiologist',107);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from hospital;
++-----+-----------+------------+----------+
+| hno | hname     | city       | est_year |
++-----+-----------+------------+----------+
+| 101 | birla     | Chinchwad  |     2024 |
+| 102 | sanjivani | pimpri     |     2001 |
+| 103 | ruby      | chakan     |     1999 |
+| 104 | gade      | shrirampur |     1990 |
+| 105 | alpha     | kopargaon  |     2010 |
+| 106 | PMT       | loni       |     2001 |
+| 107 | super     | shirdi     |     2002 |
++-----+-----------+------------+----------+
+7 rows in set (0.00 sec)
+
+mysql> select * from doctor;
++-----+--------------+--------------+--------------+------+
+| dno | dname        | addr         | speciality   | hno  |
++-----+--------------+--------------+--------------+------+
+|   1 | Dr.patil     | pmple gaurv  | allergy      |  103 |
+|   2 | Dr.rahinj    | pune         | astma        |  102 |
+|   3 | Dr.chvan     | kothrud      | dentist      |  101 |
+|   4 | Dr.shinde    | PCMC         | medicine     |  105 |
+|   5 | Dr.chaitali  | PCMC         | neuro surgen |  104 |
+|   6 | Dr.sanskruti | shivajinagar | skin         |  106 |
+|   7 | Dr.varma     | nashik       | cardiologist |  107 |
++-----+--------------+--------------+--------------+------+
+7 rows in set (0.00 sec)
+
+mysql> select * from doctor,hospital where hospital.hno=doctor.hno and city='pimpri';
++-----+-----------+------+------------+------+-----+-----------+--------+----------+
+| dno | dname     | addr | speciality | hno  | hno | hname     | city   | est_year |
++-----+-----------+------+------------+------+-----+-----------+--------+----------+
+|   2 | Dr.rahinj | pune | astma      |  102 | 102 | sanjivani | pimpri |     2001 |
++-----+-----------+------+------------+------+-----+-----------+--------+----------+
+1 row in set (0.00 sec)
+
+
+mysql> select * from hospital where city='pimpri';
++-----+-----------+--------+----------+
+| hno | hname     | city   | est_year |
++-----+-----------+--------+----------+
+| 102 | sanjivani | pimpri |     2001 |
++-----+-----------+--------+----------+
+1 row in set (0.00 se
+
+mysql> select * from doctor,hospital where hospital.hno=doctor.hno and hname='ruby' and addr='pmple gaurv';
++-----+----------+-------------+------------+------+-----+-------+--------+----------+
+| dno | dname    | addr        | speciality | hno  | hno | hname | city   | est_year |
++-----+----------+-------------+------------+------+-----+-------+--------+----------+
+|   1 | Dr.patil | pmple gaurv | allergy    |  103 | 103 | ruby  | chakan |     1999 |
++-----+----------+-------------+------------+------+-----+-------+--------+----------+
+1 row in set (0.00 sec)
+
+mysql> select * from doctor,hospital where hospital.hno=doctor.hno and speciality='medicine';
++-----+-----------+------+------------+------+-----+-------+-----------+----------+
+| dno | dname     | addr | speciality | hno  | hno | hname | city      | est_year |
++-----+-----------+------+------------+------+-----+-------+-----------+----------+
+|   4 | Dr.shinde | PCMC | medicine   |  105 | 105 | alpha | kopargaon |     2010 |
++-----+-----------+------+------------+------+-----+-------+-----------+----------+
+1 row in set (0.00 sec)
+
+mysql> select dname from doctor where speciality='medicine';
++-----------+
+| dname     |
++-----------+
+| Dr.shinde |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> select hname from hospital where city='pimpri';
++-----------+
+| hname     |
++-----------+
+| sanjivani |
++-----------+
+1 row in set (0.00 sec)
+

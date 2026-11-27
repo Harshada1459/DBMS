@@ -1,0 +1,234 @@
+
+mysql> create table emp(eno int primary key,
+    -> ename char(21),
+    -> sal float,
+    -> dept text);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> insert into emp values(101,'radha',650000,'HR');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(102,'sanki',60000,'IT');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(103,'gauri',80000,'HR');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(104,'kalyani',5500,'HR');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(105,'shravani',2200,'IT');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(106,'vidya',50000,'ACCOUNT');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(107,'tanu',45500,'ACCOUNT');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(109,'bhakti',33000,'IT');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(110,'harshu',1500000,'IT');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from emp;
++-----+----------+---------+---------+
+| eno | ename    | sal     | dept    |
++-----+----------+---------+---------+
+| 101 | radha    |  650000 | HR      |
+| 102 | sanki    |   60000 | IT      |
+| 103 | gauri    |   80000 | HR      |
+| 104 | kalyani  |    5500 | HR      |
+| 105 | shravani |    2200 | IT      |
+| 106 | vidya    |   50000 | ACCOUNT |
+| 107 | tanu     |   45500 | ACCOUNT |
+| 109 | bhakti   |   33000 | IT      |
+| 110 | harshu   | 1500000 | IT      |
++-----+----------+---------+---------+
+9 rows in set (0.00 sec)
+
+mysql> select max(sal) from emp group by dept;
++----------+
+| max(sal) |
++----------+
+|   650000 |
+|  1500000 |
+|    50000 |
++----------+
+3 rows in set (0.01 sec)
+
+mysql> select dept,max(sal) from emp group by dept;
++---------+----------+
+| dept    | max(sal) |
++---------+----------+
+| HR      |   650000 |
+| IT      |  1500000 |
+| ACCOUNT |    50000 |
++---------+----------+
+3 rows in set (0.00 se
+mysql> select dept,sum(sal) from emp group by dept order by dept desc;
++---------+----------+
+| dept    | sum(sal) |
++---------+----------+
+| IT      |  1595200 |
+| HR      |   735500 |
+| ACCOUNT |    95500 |
++---------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,max(sal) from emp group by dept;
++---------+----------+
+| dept    | max(sal) |
++---------+----------+
+| HR      |   650000 |
+| IT      |  1500000 |
+| ACCOUNT |    50000 |
++---------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,max(sal) from emp group by dept order by dept;
++---------+----------+
+| dept    | max(sal) |
++---------+----------+
+| ACCOUNT |    50000 |
+| HR      |   650000 |
+| IT      |  1500000 |
++---------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,max(sal) as maximum from emp group by dept order by dept;
++---------+---------+
+| dept    | maximum |
++---------+---------+
+| ACCOUNT |   50000 |
+| HR      |  650000 |
+| IT      | 1500000 |
++---------+---------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,count(*) from emp group by dept;
++---------+----------+
+| dept    | count(*) |
++---------+----------+
+| HR      |        3 |
+| IT      |        4 |
+| ACCOUNT |        2 |
++---------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,count(*) as total from emp group by dept;
++---------+-------+
+| dept    | total |
++---------+-------+
+| HR      |     3 |
+| IT      |     4 |
+| ACCOUNT |     2 |
++---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,count(*) as total from emp group by dept order by dept;
++---------+-------+
+| dept    | total |
++---------+-------+
+| ACCOUNT |     2 |
+| HR      |     3 |
+| IT      |     4 |
++---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,count(*) as total from emp group by dept order by total;
++---------+-------+
+| dept    | total |
++---------+-------+
+| ACCOUNT |     2 |
+| HR      |     3 |
+| IT      |     4 |
++---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,sum(sal) as salary from emp group by dept order by salary desc;
++---------+---------+
+| dept    | salary  |
++---------+---------+
+| IT      | 1595200 |
+| HR      |  735500 |
+| ACCOUNT |   95500 |
++---------+---------+
+3 rows in set (0.00 sec)
+
+
+mysql> select dept,min(sal) from emp group by dept order by dept;
++---------+----------+
+| dept    | min(sal) |
++---------+----------+
+| ACCOUNT |    45500 |
+| HR      |     5500 |
+| IT      |     2200 |
++---------+----------+
+3 rows in set (0.00 sec
+mysql> select dept,avg(sal) from emp group by dept order by dept desc;
++---------+--------------------+
+| dept    | avg(sal)           |
++---------+--------------------+
+| IT      |             398800 |
+| HR      | 245166.66666666666 |
+| ACCOUNT |              47750 |
++---------+--------------------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,avg(sal) from emp group by dept;
++---------+--------------------+
+| dept    | avg(sal)           |
++---------+--------------------+
+| HR      | 245166.66666666666 |
+| IT      |             398800 |
+| ACCOUNT |              47750 |
++---------+--------------------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,min(sal) from emp group by dept order by dept;
++---------+----------+
+| dept    | min(sal) |
++---------+----------+
+| ACCOUNT |    45500 |
+| HR      |     5500 |
+| IT      |     2200 |
++---------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,avg(sal) from emp group by dept order by dept desc;
++---------+--------------------+
+| dept    | avg(sal)           |
++---------+--------------------+
+| IT      |             398800 |
+| HR      | 245166.66666666666 |
+| ACCOUNT |              47750 |
++---------+--------------------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,avg(sal) from emp group by dept;
++---------+--------------------+
+| dept    | avg(sal)           |
++---------+--------------------+
+| HR      | 245166.66666666666 |
+| IT      |             398800 |
+| ACCOUNT |              47750 |
++---------+--------------------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,count(sal) as total from emp group by dept order by dept;
++---------+-------+
+| dept    | total |
++---------+-------+
+| ACCOUNT |     2 |
+| HR      |     3 |
+| IT      |     4 |
++---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select dept,count(sal) as total from emp group by dept order by dept;
+
+
+
+

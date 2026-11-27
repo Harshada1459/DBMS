@@ -1,0 +1,49 @@
+mysql> create table emp(eno int primary key,
+    -> ename varchar(21),
+    -> sal float,
+    -> dno int references dept(dno));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> insert into dept values(101,'IT','pune');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into dept values(102,'HR','loni');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into dept values(103,'Account','mumbai');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(1,'Sanskruti',10000,101);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(2,'nikita',1100,102);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(3,'divya',8000,103);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from emp;
++-----+-----------+-------+------+
+| eno | ename     | sal   | dno  |
++-----+-----------+-------+------+
+|   1 | Sanskruti | 10000 |  101 |
+|   2 | nikita    |  1100 |  102 |
+|   3 | divya     |  8000 |  103 |
++-----+-----------+-------+------+
+3 rows in set (0.00 sec)
+
+mysql> select * from emp,dept;
++-----+-----------+-------+------+-----+---------+--------+
+| eno | ename     | sal   | dno  | dno | d_name  | addrs  |
++-----+-----------+-------+------+-----+---------+--------+
+|   3 | divya     |  8000 |  103 | 101 | IT      | pune   |
+|   2 | nikita    |  1100 |  102 | 101 | IT      | pune   |
+|   1 | Sanskruti | 10000 |  101 | 101 | IT      | pune   |
+|   3 | divya     |  8000 |  103 | 102 | HR      | loni   |
+|   2 | nikita    |  1100 |  102 | 102 | HR      | loni   |
+|   1 | Sanskruti | 10000 |  101 | 102 | HR      | loni   |
+|   3 | divya     |  8000 |  103 | 103 | Account | mumbai |
+|   2 | nikita    |  1100 |  102 | 103 | Account | mumbai |
+|   1 | Sanskruti | 10000 |  101 | 103 | Account | mumbai |
++-----+-----------+-------+------+-----+---------+--------+
+9 rows in set (0.00 sec)
